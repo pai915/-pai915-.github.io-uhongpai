@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>白岳弘記帳士事務所｜中小企業與創業者的記帳報稅夥伴</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="白岳弘記帳士事務所，專為中小企業、工作室與電商提供公司設立、記帳報稅、薪資與勞健保、節稅規劃等專業服務。">
+  <style>
+    /* ===== 基本設定 ===== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth; /* 讓錨點跳轉平滑滾動 */
+    }
+    body {
+      margin: 0;
+      font-family: "Helvetica Neue", Helvetica, Arial, "PingFang TC", "Heiti TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #fafafa;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ===== 版面共用 ===== */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    section {
+      padding: 80px 0;
+    }
+    h1, h2, h3 {
+      margin: 0 0 16px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    p {
+      margin: 0 0 16px;
+      color: #555;
+    }
+
+    /* ===== 色彩與按鈕 ===== */
+    :root {
+      --primary: #1f4b82;   /* 主色：深藍 */
+      --primary-hover: #16365e;
+      --accent: #f39c12;    /* 強調色：橘 */
+      --border: #e0e0e0;
+      --bg-light: #ffffff;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 50px;
+      border: 1px solid var(--primary);
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 6px rgba(31, 75, 130, 0.2);
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(31, 75, 130, 0.3);
+    }
+    .btn-outline {
+      background-color: transparent;
+      color: var(--primary);
+    }
+    .btn-outline:hover {
+      background-color: #e8f0fb;
+      transform: translateY(-2px);
+    }
+
+    /* ===== 頂部導覽列 ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #f0f0f0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      height: 70px;
+    }
+    .nav-brand {
+      display: flex;
+      flex-direction: column;
+    }
+    .nav-logo {
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--primary);
+      letter-spacing: 0.5px;
+    }
+    .nav-sub {
+      font-size: 11px;
+      color: #888;
+      margin-top: 2px;
+    }
+    
+    /* 桌面版導覽連結 */
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+    }
+    .nav-links a {
+      position: relative;
+      font-size: 15px;
+      color: #444;
+      font-weight: 500;
+      padding: 5px 0;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--accent);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    
+    /* 手機漢堡選單按鈕 (預設隱藏) */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+      padding: 5px;
+    }
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background-color: var(--primary);
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    /* ===== Hero 區塊 ===== */
+    .hero {
+      background: linear-gradient(135deg, #f0f6fc 0%, #ffffff 100%);
+      border-bottom: 1px solid #eef1f6;
+      padding-top: 60px;
+      padding-bottom: 80px;
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background-color: #e3effd;
+      color: #1f4b82;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+    .hero-tag span {
+      font-size: 11px;
+      opacity: 0.8;
+      border-left: 1px solid rgba(31, 75, 130, 0.3);
+      padding-left: 8px;
+    }
+    .hero h1 {
+      font-size: 36px;
+      margin-bottom: 16px;
+      color: #1b334f;
+      line-height: 1.4;
+    }
+    .hero-sub {
+      font-size: 18px;
+      color: #555;
+      margin-bottom: 24px;
+      max-width: 95%;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+      font-size: 13px;
+    }
+    .hero-badge {
+      padding: 6px 12px;
+      background-color: #ffffff;
+      border-radius: 6px;
+      border: 1px solid #dde4f0;
+      color: #666;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hero-badge::before {
+      content: "★";
+      color: var(--accent);
+      font-size: 10px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .hero-note {
+      font-size: 13px;
+      color: #888;
+    }
+    
+    /* Hero 右側卡片 */
+    .hero-right {
+      background-color: #fff;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 20px 40px rgba(31, 75, 130, 0.1);
+      border: 1px solid #e4ecf7;
+      position: relative;
+    }
+    .hero-right h3 {
+      font-size: 18px;
+      margin-bottom: 20px;
+      color: var(--primary);
+      border-bottom: 2px solid #f0f6fc;
+      padding-bottom: 10px;
+    }
+    .hero-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 20px;
+    }
+    .hero-list li {
+      margin-bottom: 12px;
+      display: flex;
+      gap: 10px;
+      font-size: 15px;
+      color: #444;
+    }
+    .hero-list li::before {
+      content: "✔";
+      color: #2ecc71; /* 綠色勾勾 */
+      font-weight: bold;
+    }
+    .hero-highlight {
+      background-color: #f8fafc;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 12px;
+      color: #666;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ===== 服務項目 ===== */
+    .section-title {
+      text-align: center;
+      margin-bottom: 48px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .section-title h2 {
+      font-size: 32px;
+      color: #17365c;
+    }
+    .section-title p {
+      font-size: 16px;
+      color: #666;
+    }
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .service-card {
+      background-color: var(--bg-light);
+      border-radius: 16px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      transition: transform 0.3s;
+    }
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+      border-color: var(--primary);
+    }
+    .service-tag {
+      display: inline-block;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: #f1f5fb;
+      color: #395b8b;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .service-card h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #17365c;
+    }
+    .service-card ul {
+      margin: 12px 0 0;
+      padding-left: 20px;
+      font-size: 14px;
+      color: #555;
+    }
+    .service-card ul li {
+      margin-bottom: 6px;
+    }
+
+    /* ===== 價格方案 ===== */
+    #pricing {
+      background-color: #f8fbfd;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .pricing-card {
+      background-color: #fff;
+      border-radius: 16px;
+      padding: 30px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .pricing-card.highlight {
+      border: 2px solid var(--primary);
+      box-shadow: 0 15px 30px rgba(31, 75, 130, 0.1);
+      transform: scale(1.02);
+      z-index: 2;
+    }
+    .pricing-card.highlight::before {
+      content: "熱門推薦";
+      position: absolute;
+      top: 12px;
+      right: -30px;
+      background-color: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      padding: 4px 30px;
+      transform: rotate(45deg);
+      font-weight: bold;
+    }
+    .pricing-label {
+      font-size: 13px;
+      color: #777;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    .pricing-name {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #17365c;
+    }
+    .pricing-amount {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .pricing-note {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px dashed #eee;
+    }
+    .pricing-card ul {
+      margin: 0 0 24px;
+      padding-left: 20px;
+      font-size: 14px;
+      color: #555;
+    }
+    .pricing-card ul li {
+      margin-bottom: 10px;
+    }
+
+    /* ===== 客戶見證 ===== */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .testimonial-card {
+      background-color: #ffffff;
+      border-radius: 16px;
+      padding: 24px;
+      border: 1px solid #eee;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    }
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 16px;
+      color: #444;
+      line-height: 1.7;
+    }
+    .testimonial-text::before {
+      content: "“";
+      font-size: 40px;
+      color: var(--primary);
+      opacity: 0.2;
+      display: block;
+      line-height: 20px;
+      margin-bottom: 10px;
+    }
+    .testimonial-meta {
+      font-size: 13px;
+      color: #777;
+      font-weight: 600;
+      border-top: 1px solid #f5f5f5;
+      padding-top: 12px;
+    }
+
+    /* ===== 關於我 ===== */
+    #about {
+      background-color: #f4f7fa;
+    }
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .about-box {
+      background-color: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      border: 1px solid #e1e8f0;
+      margin-top: 24px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+    }
+    .about-list {
+      margin: 10px 0 0;
+      padding-left: 20px;
+      font-size: 14px;
+      color: #555;
+    }
+    .about-list li {
+      margin-bottom: 8px;
+    }
+
+    /* ===== 聯絡區塊 ===== */
+    .contact-section {
+      background-color: #1a2e45; /* 更深的藍色 */
+      color: #f7f9fd;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: flex-start;
+    }
+    .contact-grid h2 {
+      color: #ffffff;
+    }
+    .contact-info p {
+      font-size: 15px;
+      color: #cbd5e1;
+    }
+    .contact-info strong {
+      color: #ffffff;
+      min-width: 60px;
+      display: inline-block;
+    }
+    .contact-list {
+      list-style: none;
+      margin: 24px 0 0;
+      padding: 0;
+      font-size: 15px;
+    }
+    .contact-list li {
+      margin-bottom: 12px;
+      display: flex;
+    }
+    .contact-form {
+      background-color: #243b55;
+      border-radius: 16px;
+      padding: 30px;
+      border: 1px solid #3b5272;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    }
+    .form-row {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .form-group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-group label {
+      font-size: 13px;
+      color: #a0aec0;
+      font-weight: 500;
+    }
+    .form-group input,
+    .form-group textarea {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #4a6fa5;
+      background-color: #132030;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+    }
+    .form-group textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+    .form-hint {
+      font-size: 12px;
+      color: #8fa0bc;
+      margin-top: 12px;
+      line-height: 1.4;
+      background: rgba(255,255,255,0.05);
+      padding: 8px;
+      border-radius: 6px;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      font-size: 13px;
+      color: #888;
+      text-align: center;
+      padding: 24px 20px;
+      border-top: 1px solid #eee;
+      background-color: #ffffff;
+    }
+
+    /* ===== RWD 響應式調整 ===== */
+    @media (max-width: 900px) {
+      .hero-inner,
+      .about-inner {
+        grid-template-columns: 1fr;
+      }
+      .hero-right {
+        order: 1; /* 手機版圖文順序：文字在上，卡片在下 */
+      }
+      .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .testimonials-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      /* 手機版導覽列樣式 */
+      .nav {
+        padding: 10px 16px;
+      }
+      .hamburger {
+        display: flex; /* 顯示漢堡選單按鈕 */
+      }
+      .nav-menu {
+        position: absolute;
+        top: 70px; /* 接在 header 下方 */
+        left: 0;
+        width: 100%;
+        background-color: #fff;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 20px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        border-top: 1px solid #f0f0f0;
+        transform: translateY(-150%); /* 預設往上藏起來 */
+        transition: transform 0.3s ease;
+        z-index: 99;
+      }
+      .nav-menu.active {
+        transform: translateY(0); /* 打開時滑下來 */
+      }
+      .nav-links {
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+      .nav-cta {
+        width: 100%;
+      }
+
+      /* 其他區塊調整 */
+      .hero h1 {
+        font-size: 28px;
+      }
+      .pricing-grid, 
+      .testimonials-grid {
+        grid-template-columns: 1fr; /* 單欄顯示 */
+      }
+      .pricing-card.highlight {
+        transform: none;
+      }
+      section {
+        padding: 50px 0;
+      }
+      .form-row {
+        flex-direction: column;
+        gap: 0;
+      }
+      .form-group {
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="nav-brand">
+        <div class="nav-logo">白岳弘記帳士事務所</div>
+        <div class="nav-sub">中小企業・工作室・電商專門</div>
+      </div>
+      
+      <div class="hamburger" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <div class="nav-menu" id="navMenu">
+        <nav class="nav-links">
+          <a href="#services" onclick="toggleMenu()">服務項目</a>
+          <a href="#pricing" onclick="toggleMenu()">價格方案</a>
+          <a href="#testimonials" onclick="toggleMenu()">客戶見證</a>
+          <a href="#about" onclick="toggleMenu()">關於我</a>
+          <a href="#contact" onclick="toggleMenu()">聯絡方式</a>
+        </nav>
+        <a href="https://line.me/ti/p/8qkuv0auE-" target="_blank" class="btn btn-primary nav-cta" onclick="toggleMenu()">加 Line 詢價</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-left">
+        <div class="hero-tag">
+          <strong>專為創業者設計</strong>
+          <span>Startups & Small Business</span>
+        </div>
+        <h1>你專心把生意做好，<br>帳務交給專業的來。</h1>
+        <p class="hero-sub">
+          白岳弘記帳士事務所，協助中小企業、工作室與電商處理記帳報稅、公司設立與節稅規劃。
+          用聽得懂的語言，讓你清楚知道錢賺在哪裡、稅怎麼繳。
+        </p>
+        <div class="hero-badges">
+          <div class="hero-badge">已服務超過 80+ 家客戶</div>
+          <div class="hero-badge">回覆時間平均 2 小時內</div>
+          <div class="hero-badge">全程可線上合作</div>
+        </div>
+        <div class="hero-actions">
+          <a href="https://line.me/ti/p/8qkuv0auE-" target="_blank" class="btn btn-primary">加 Line 立刻詢價</a>
+          <a href="#contact" class="btn btn-outline">預約 20 分鐘免費諮詢</a>
+        </div>
+        <p class="hero-note" style="margin-top: 12px;">
+          *傳送「行業別＋大約每月憑證張數」，我們可以先給你一個初步報價區間。
+        </p>
+      </div>
+
+      <aside class="hero-right">
+        <h3>我們可以幫你處理的事情</h3>
+        <ul class="hero-list">
+          <li>公司／行號設立與登記、組織型態建議</li>
+          <li>每月記帳、憑證整理、提供簡易財務報表</li>
+          <li>營業稅、營所稅、扣繳憑單等稅務申報</li>
+          <li>員工薪資計算、扣繳與勞健保加退保</li>
+          <li>年度節稅檢視，規劃合規的節稅方式</li>
+        </ul>
+        <div class="hero-highlight">
+          <span>對象：中小企業、SOHO、電商</span>
+          <span>地點：全台皆可服務</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-title">
+        <h2>服務項目</h2>
+        <p>從「公司設立」到「記帳報稅」與「節稅建議」，一站式幫你處理好。</p>
+      </div>
+      <div class="service-grid">
+        <div class="service-card">
+          <div class="service-tag">創業起步</div>
+          <h3>公司／商業登記</h3>
+          <p>協助你從零開始：選擇組織型態、名稱查詢到送件完成。</p>
+          <ul>
+            <li>組織型態與稅負差異說明</li>
+            <li>公司／商業登記文件準備</li>
+            <li>負責人與地址變更申請</li>
+            </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-tag">核心服務</div>
+          <h3>每月記帳與報表</h3>
+          <p>把發票、收據交給我們，整理後給你看得懂的數字。</p>
+          <ul>
+            <li>憑證整理與帳務處理</li>
+            <li>每月試算表與簡易財報</li>
+            <li>收支結構與毛利檢視</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-tag">稅務申報</div>
+          <h3>稅務與扣繳申報</h3>
+          <p>準時申報、降低錯誤與罰鍰風險，讓你安心經營。</p>
+          <ul>
+            <li>營業稅雙月報繳</li>
+            <li>營所稅結算申報</li>
+            <li>扣繳、股利、二代健保申報</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-tag">人事薪資</div>
+          <h3>薪資計算與勞健保</h3>
+          <p>讓老闆少踩勞基法和保費相關的雷，專注管理人才。</p>
+          <ul>
+            <li>每月薪資表與扣繳試算</li>
+            <li>勞健保加退保申報</li>
+            <li>勞退提繳金額計算</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <div class="section-title">
+        <h2>價格方案（參考區間）</h2>
+        <p>實際費用會依行業別、憑證量與公司規模而調整，歡迎加 Line 傳資料詢問。</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div>
+            <div class="pricing-label">適合：SOHO・接案者・微型電商</div>
+            <div class="pricing-name">起步方案</div>
+            <div class="pricing-amount">NT$ 2,000 起 <span style="font-size:14px;color:#999;font-weight:normal">/月</span></div>
+            <div class="pricing-note">每月憑證量約 50 張以內。</div>
+            <ul>
+              <li>基本記帳與對帳</li>
+              <li>每月試算表</li>
+              <li>營業稅定期申報</li>
+            </ul>
+          </div>
+          <a href="https://line.me/ti/p/8qkuv0auE-" target="_blank" class="btn btn-outline">詢問詳細報價</a>
+        </div>
+
+        <div class="pricing-card highlight">
+          <div>
+            <div class="pricing-label">適合：一般中小企業</div>
+            <div class="pricing-name">成長方案</div>
+            <div class="pricing-amount">NT$ 3,500 起 <span style="font-size:14px;color:#999;font-weight:normal">/月</span></div>
+            <div class="pricing-note">每月憑證量約 50–200 張。</div>
+            <ul>
+              <li>完整記帳與報表說明</li>
+              <li>營業稅・營所稅申報</li>
+              <li>薪資計算與扣繳作業</li>
+              <li>年度稅務檢視與建議</li>
+            </ul>
+          </div>
+          <a href="https://line.me/ti/p/8qkuv0auE-" target="_blank" class="btn btn-primary">加 Line 取得報價</a>
+        </div>
+
+        <div class="pricing-card">
+          <div>
+            <div class="pricing-label">適合：多據點或大量憑證企業</div>
+            <div class="pricing-name">客製方案</div>
+            <div class="pricing-amount">依案件報價</div>
+            <div class="pricing-note">大量憑證、特殊產業或跨境營業等。</div>
+            <ul>
+              <li>客製化帳務流程規劃</li>
+              <li>定期管理階層報表</li>
+              <li>與內部財務合作模式</li>
+            </ul>
+          </div>
+          <a href="https://line.me/ti/p/8qkuv0auE-" target="_blank" class="btn btn-outline">與我討論需求</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-title">
+        <h2>客戶怎麼說</h2>
+        <p>實際合作過的老闆，比任何廣告都重要。</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-text">
+            以前自己做帳常常漏東漏西，遇到報稅季就超焦慮。交給白岳弘記帳士之後，只要把發票丟進雲端資料夾，月底就會收到整理好的報表，安心很多。
+          </div>
+          <div class="testimonial-meta">甜點工作室負責人・創業第 2 年</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-text">
+            我們是多平台電商，本來各平台的款項跟發票對不起來。他幫我們整理出清楚的對帳表，才真的看得出來哪些通路賺錢、哪些只是做辛苦。
+          </div>
+          <div class="testimonial-meta">電商公司創辦人</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-text">
+            國稅局來發文調資料的時候，老實說我超慌，還好白記帳士一步一步教我準備，很多東西他直接幫忙處理，最後也順利結案。
+          </div>
+          <div class="testimonial-meta">小型餐飲店老闆</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="about-inner">
+        <div>
+          <h2>關於 白岳弘記帳士</h2>
+          <p>
+            我相信，記帳不是只為了「報稅」，而是為了讓老闆看得懂自己的生意。
+            很多老闆不喜歡看報表，因為太多專業名詞、看了也不知道該做什麼決定。
+          </p>
+          <p>
+            我的工作，是把這些複雜的數字，變成你聽得懂、用得上的資訊：
+            哪些產品賺錢、哪些銷售通路效益不好、現金流會不會撐不過淡季。
+          </p>
+          <div class="about-box">
+            <strong>專業背景：</strong>
+            <ul class="about-list">
+              <li>國家考試記帳士合格證書</li>
+              <li>曾服務超過 100+ 家中小企業與工作室</li>
+              <li>專精領域：餐飲、設計服務、電商、專業講師</li>
+            </ul>
+          </div>
+        </div>
+        <div class="about-box" style="margin-top:0; height: 100%;">
+          <strong>我們如何合作？</strong>
+          <ul class="about-list">
+            <li>全程可線上合作（Line、Email、雲端資料夾）</li>
+            <li>每月固定時間提供簡易報表與語音／文字說明</li>
+            <li>報稅季前主動提醒需要準備的資料</li>
+            <li>遇到國稅局來文會協助解讀與因應</li>
+          </ul>
+          <hr style="border:0; border-top:1px dashed #ddd; margin: 20px 0;">
+          <p style="font-size: 14px; color: #555;">
+            如果你剛要創業，或是已經開業一陣子但覺得帳目有點亂，都可以先從一次「財務健檢」開始。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact-section">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <h2>讓我們從一次簡單的對話開始</h2>
+        <p>
+          歡迎先用 Line 告訴我：<br>你是做什麼產業、大約的營業規模、目前帳務狀況。<br>
+          我會在工作時間內儘快回覆，提供適合你的方案與費用區間。
+        </p>
+        <ul class="contact-list">
+          <li>
+            <strong>Line：</strong>
+            <a href="https://line.me/ti/p/8qkuv0auE-" target="_blank" style="color: #60a5fa; text-decoration: underline;">
+              ID：p921105 (點擊加入)
+            </a>
+          </li>
+          <li>
+            <strong>電話：</strong>
+            <span>0919-236-248 (週一至週五 09:00-18:00)</span>
+          </li>
+          <li>
+            <strong>Email：</strong>
+            <a href="mailto:alone629584@gmail.com" style="color: #cbd5e1; text-decoration: none;">alone629584@gmail.com</a>
+          </li>
+          <li>
+            <strong>地區：</strong>
+            <span>全台可線上合作，亦可約台中面談</span>
+          </li>
+        </ul>
+      </div>
+      
+      <div class="contact-form">
+        <form onsubmit="event.preventDefault(); window.open('https://line.me/ti/p/8qkuv0auE-', '_blank');">
+          <div class="form-row">
+            <div class="form-group">
+              <label>您的姓名</label>
+              <input type="text" placeholder="例如：王先生" />
+            </div>
+            <div class="form-group">
+              <label>聯絡方式</label>
+              <input type="text" placeholder="手機或 Email" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>行業別</label>
+              <input type="text" placeholder="例如：網拍電商" />
+            </div>
+            <div class="form-group">
+              <label>每月憑證量</label>
+              <input type="text" placeholder="例如：約 100 張" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>想諮詢的內容</label>
+            <textarea placeholder="請簡單描述您的需求..."></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit" style="margin-top: 16px; width: 100%; border: none;">送出資料並加 Line 諮詢</button>
+          <div class="form-hint">
+            * 點擊送出將跳轉至 Line 加入好友頁面，直接與我聯繫最快速。
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © 2025 白岳弘記帳士事務所．保留一切權利<br>
+      本網站內容僅供一般資訊參考，實際稅務以相關法規與主管機關規定為準。
+    </div>
+  </footer>
+
+  <script>
+    // 手機版選單切換功能
+    function toggleMenu() {
+      const menu = document.getElementById('navMenu');
+      // 切換 active class
+      menu.classList.toggle('active');
+    }
+  </script>
+</body>
+</html>
